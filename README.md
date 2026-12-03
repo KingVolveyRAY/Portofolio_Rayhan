@@ -1,188 +1,85 @@
-<div align="center">
+# Portofolio Muhammad Rayhan Ramadhan
 
-# 🌐 Muhammad Rayhan Ramadhan
-### **IoT Developer • Embedded Systems • Fullstack Web**
-> *"Membangun sistem terdistribusi dari sensor fisik sampai dashboard web interaktif."*  
-> *(Building end-to-end systems from physical sensors to modern web dashboards)*
+Portofolio dwibahasa untuk memperkenalkan pekerjaan saya di pengembangan web, IoT, sistem tertanam, dan robotika. Halaman utama menyatukan profil, studi kasus, keahlian, aktivitas GitHub, pengalaman, dan kontak. Galeri proyek dan CV memiliki halaman tersendiri.
 
-<br />
+Portofolio menggunakan Next.js App Router, React, TypeScript, Tailwind CSS, dan Lucide. Space Grotesk, Inter, dan JetBrains Mono disajikan secara lokal. Ilustrasi hero menggunakan WebP dengan orbit dan partikel berperspektif tiga dimensi di Canvas. Modul Canvas dimuat sesuai kemampuan perangkat dan pengaturan gerak. Animasi CSS dan Intersection Observer mengikuti pengaturan gerak perangkat. Data konten tersimpan di repositori, sehingga portofolio dapat dijalankan tanpa database.
 
-[![Next.js](https://img.shields.io/badge/Next.js_16-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![ESP32](https://img.shields.io/badge/ESP32_Hardware-E7352C?style=for-the-badge&logo=espressif&logoColor=white)](https://www.espressif.com/)
-[![NestJS](https://img.shields.io/badge/NestJS_Backend-E0234E?style=for-the-badge&logo=nestjs&logoColor=white)](https://nestjs.com/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+## Pengembangan lokal
 
-<br />
+Gunakan Node.js 24 LTS dan npm dari root repositori.
 
-[✨ Kunjungi Website](#-fitur-unggulan-website) •
-[🛠️ Tech Stack](#-arsitektur--tech-stack-menyeluruh) •
-[🔬 Proyek Unggulan](#-koleksi-proyek-unggulan) •
-[📜 Pengalaman & CV](#-pengalaman--rekam-jejak) •
-[📬 Kontak](#-saluran-komunikasi)
-
-</div>
-
----
-
-## 📌 Sekilas Tentang Portofolio
-
-Repositori ini memuat kode sumber website portofolio dwibahasa (**Bahasa Indonesia & English**) milik **Muhammad Rayhan Ramadhan**, mahasiswa Teknik Informatika di **UIN Syarif Hidayatullah Jakarta (Tahun ke-3)**. 
-
-Portofolio ini dirancang khusus untuk memamerkan keahlian hands-on di bidang:
-1. **Internet of Things (IoT) & Mikrokontroler**: Perancangan sirkuit ESP32/Arduino, pengondisian sinyal analog, dan telemetri nirkabel.
-2. **Backend & Arsitektur API**: Pembuatan RESTful API modular berkinerja tinggi menggunakan NestJS dan Node.js.
-3. **Frontend & Dashboard Web**: Antarmuka modern dengan gaya visual **Glassmorphism**, Progressive Web App (PWA), dan performa responsif lintas perangkat.
-
----
-
-## 🚀 Alur Rekayasa: Dari Sensor ke Dashboard
-
-Portofolio ini membuktikan kemampuan eksekusi di setiap lapisan arsitektur komputasi:
-
-```
-┌─────────────────────────────────┐
-│     1. INSTRUMENTASI SENSOR     │  -> Sensor Analog/Digital (pH, TDS, Kekeruhan, Ultrasonik JSN-SR04T, PIR)
-└────────────────┬────────────────┘
-                 │ Sinyal Tegangan & Filtering Moving-Average
-┌────────────────▼────────────────┐
-│    2. EDGE COMPUTING (ESP32)    │  -> C/C++, FreeRTOS, Deep Sleep Low-Power (<1.2mA standby)
-└────────────────┬────────────────┘
-                 │ Protokol Telemetri Ringan (MQTT / WebSockets / HTTP)
-┌────────────────▼────────────────┐
-│   3. BACKEND & INTEGRASI API    │  -> NestJS, Node.js, PostgreSQL / Supabase, Role-Based Access Control
-└────────────────┬────────────────┘
-                 │ Data Streaming Real-Time
-┌────────────────▼────────────────┐
-│  4. DASHBOARD INTERAKTIF & PWA  │  -> Next.js 16 (App Router), Tailwind CSS, Glassmorphism, Chart.js
-└─────────────────────────────────┘
+```bash
+npm ci
+npm run dev
 ```
 
----
+Kunjungi `http://localhost:3000`. Rute utama `/id` dan `/en` menyediakan versi bahasa Indonesia dan Inggris. Galeri tersedia di `/id/proyek` dan `/en/projects`. Rute proyek lama tetap dapat dibuka melalui bagian arsip galeri. CV tersedia di `/id/cv` dan `/en/cv`, dengan tombol cetak atau simpan sebagai PDF melalui peramban.
 
-## 🔬 Koleksi Proyek Unggulan
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm run start
+```
 
-Berikut adalah beberapa sistem rekayasa terpilih yang telah dibangun dan terdokumentasi lengkap dengan studi kasus teknisnya:
+Hentikan server pengembangan terlebih dahulu atau jalankan server produksi pada port lain dengan `npm run start -- --port 3001`.
 
-| Proyek | Kategori | Sorotan Arsitektur & Teknologi | Status |
-| :--- | :---: | :--- | :---: |
-| **💧 Dashboard Kualitas Air Cuci Sayur** | `IoT & Web` | ESP32, Sensor pH, TDS, Kekeruhan, MQTT Broker, Next.js PWA, Latensi < 2.0s | `Selesai` |
-| **🌲 WOODGUARD** | `IoT & Web` | ESP32-CAM, Sensor PIR, Mode Deep-Sleep, Bot Telegram Webhook, Node.js | `Selesai` |
-| **🌊 RiverGuard** | `IoT Telemetry` | Sensor Ultrasonik Tahan Air JSN-SR04T, Catu Daya Panel Surya, Toleransi ±1.5cm | `Selesai` |
-| **🤖 TransSim Kinematics** | `Web Simulation` | Simulasi Kinematis Robot Roda Diferensial, Canvas API 60 FPS, Pengujian Motor GA25 | `Selesai` |
-| **🏛️ Backend DWP Kemenag** | `Backend API` | NestJS Modular, Prisma ORM, PostgreSQL, JWT Authentication, RBAC, Swagger | `Selesai` |
-| **🍱 KantinKu** | `Fullstack Web` | Next.js, Supabase Realtime, Antrean Digital, Tiket Kode QR Dinamis | `Selesai` |
-| **🏠 Kost Isnina Dashboard** | `Fullstack Web` | React SPA, Express.js, MySQL, Sistem Tiket Pelaporan Kerusakan Fasilitas | `Selesai` |
-| **🔬 Inventaris Mandala Robotics** | `Fullstack Web` | Next.js Server Actions, PostgreSQL, Pelacakan Sirkulasi Modul Mikrokontroler Lab | `Selesai` |
+## Variabel lingkungan
 
----
+Salin [.env.example](.env.example) ke `.env.local` bila perlu. Pengaturan di bawah bersifat opsional untuk tampilan portofolio.
 
-## 🛠️ Arsitektur & Tech Stack Menyeluruh
+| Variabel | Penggunaan |
+| --- | --- |
+| `SITE_URL` | Domain publik untuk canonical URL, Open Graph, dan sitemap. Jika kosong, aplikasi memakai domain produksi Vercel atau domain proyek yang tercatat di GitHub. |
+| `GITHUB_TOKEN` | Token server untuk menaikkan batas permintaan API publik GitHub. Permintaan anonim juga didukung. |
+| `CONTACT_EMAIL` | Tujuan email dan alamat publik yang ditampilkan. Alamat profil dipakai sebagai bawaan. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Alternatif alamat kontak publik jika `CONTACT_EMAIL` kosong. |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Nomor WhatsApp publik dalam format internasional. |
+| `SMTP_USER`, `SMTP_PASS` | Akun pengirim dan kredensial SMTP. Formulir tampil ketika keduanya terisi. `GMAIL_USER` dan `GMAIL_APP_PASSWORD` juga didukung. |
+| `SMTP_HOST`, `SMTP_PORT` | Server SMTP, dengan bawaan `smtp.gmail.com` dan port `465`. |
 
-### ⚡ Internet of Things & Embedded Systems
-- **Mikrokontroler**: ESP32, ESP8266, ESP32-CAM (OV2640), Arduino Uno / Nano.
-- **Bahasa & Firmware**: C / C++, Arduino IDE, FreeRTOS basics.
-- **Sensor Terintegrasi**: pH probe, TDS analog meter, Optical Turbidity, Ultrasonik Waterproof (JSN-SR04T), PIR motion sensor, DHT22.
-- **Manajemen Daya**: Mode RTC Deep-Sleep, efisiensi standby baterai 18650, integrasi panel surya luar ruangan.
-- **Protokol Komunikasi**: MQTT (Message Queuing Telemetry Transport), WebSockets, HTTP REST.
+Simpan kredensial di pengaturan server. Tanpa SMTP, bagian kontak menggunakan tautan email dan sosial. Jika SMTP aktif, aplikasi menampilkan konfirmasi ketika server email menerima pesan. API GitHub mengambil data publik di server, menyimpan respons selama 30 menit, dan menampilkan snapshot bertanggal jika GitHub tidak dapat dijangkau. Di lingkungan pengembangan yang merutekan HTTPS melalui proxy, jalankan `NODE_USE_ENV_PROXY=1 npm run dev` bila Node perlu memakai proxy yang sudah tersedia.
 
-### 💻 Backend & Basis Data
-- **Framework**: NestJS, Express.js, Node.js.
-- **Basis Data**: PostgreSQL, MySQL, Supabase Realtime.
-- **ORM & Pemodelan Data**: Prisma ORM, SQL schema design, Relational Indexing.
-- **Keamanan & Otentikasi**: JSON Web Token (JWT), Role-Based Access Control (RBAC), Hashing Argon2.
+## Sinkronisasi GitHub
 
-### 🎨 Frontend & Pengalaman Pengguna
-- **Framework**: Next.js 16 (App Router), React 19.
-- **Bahasa**: TypeScript (Strict mode).
-- **Styling**: Tailwind CSS, Modern Glassmorphism System (`backdrop-filter: blur(16px)` dengan fallback solid).
-- **Ikonografi & Grafis**: Lucide React, Custom Hardware SVGs, HTML5 Canvas API.
+`npm run push` membuat commit dari perubahan yang Git lacak atau dapat tambahkan, lalu mendorongnya ke `origin/main`. `npm run sync` menjalankan proses yang sama setelah berkas berhenti berubah selama lima detik. Jalankan dari branch `main` atau checkout Cloud `work`. Gunakan aturan `.gitignore` untuk berkas lokal yang perlu dikecualikan.
 
----
+Watcher berjalan selama sesi terminalnya aktif. Jika push gagal, commit tetap ada di checkout. Perubahan berikutnya atau `npm run push` dapat mencoba pengiriman lagi. Integrasi Git pada Vercel dapat menjalankan build setelah push ke branch produksi.
 
-## ✨ Fitur Unggulan Website
+## Deploy di Vercel
 
-- **Dwibahasa Penuh (ID & EN)**: Pengunjung dapat menjelajahi seluruh konten dalam Bahasa Indonesia maupun Bahasa Inggris dengan satu klik.
-- **Tema Ganda Teruji (Dark & Light Mode)**: Mode gelap elegan sebagai tema utama serta mode terang yang memenuhi rasio kontras WCAG AA (minimal 4.5:1).
-- **Studi Kasus Standar Industri**: Setiap proyek dilengkapi rincian masalah, peran spesifik, diagram arsitektur, tantangan teknis, serta bukti hasil yang terukur.
-- **Formulir Kontak Anti-Spam**: Dilengkapi validasi interaktif di sisi klien dan server serta perlindungan honeypot.
-- **Curriculum Vitae Siap Cetak**: Fitur preview CV yang langsung dapat diunduh atau dicetak bersih (print-to-PDF) tanpa menyertakan nomor telepon sensitif.
-- **SEO Teroptimasi**: Tag Open Graph, URL terstruktur per bahasa, generator otomatis `sitemap.xml`, dan `robots.txt`.
+Gunakan project Vercel yang sudah terhubung ke `KingVolveyRAY/Portofolio_Rayhan`, atau impor repositori dari pengaturan Git Vercel. Terapkan preset **Next.js**, root direktori repositori, dan Node.js **24.x**. Gunakan pengaturan build default, atau isi install command `npm ci` dan build command `npm run build`.
 
----
+Tambahkan `SITE_URL` jika memakai domain publik khusus. Masukkan variabel GitHub atau SMTP di **Settings → Environment Variables** bila integrasinya diperlukan. Penyimpanan database tidak diperlukan untuk deployment portofolio. Periksa kedua bahasa, halaman studi kasus, aset gambar, dan jalur kontak pada deployment pratinjau sebelum mempromosikannya ke Production. Bila SMTP diaktifkan, uji pengiriman menggunakan alamat uji yang Anda kendalikan.
 
-## 👨‍💻 Pengalaman & Rekam Jejak
+## Struktur dan penyuntingan konten
 
-- **Robotics Mentor** di *Scitech Academy* (08/2025 - Sekarang)  
-  *Membimbing siswa dalam perakitan sirkuit elektronika, mikrokontroler, dan persiapan tim menuju kompetisi robotika nasional.*
-- **Head of Robotic Club** di *Mandala Robotic Club* (01/2023 - 01/2024)  
-  *Memimpin riset prototipe otomasi (Smart Farmer, Smart Trolley) dan tata kelola laboratorium.*
-- **Head of Department Entrepreneurship** di *HIMTI UIN Syarif Hidayatullah Jakarta* (07/2025 - Sekarang)  
-  *Mengoordinasikan alokasi dana mandiri, sponsorship seminar teknologi, dan penjualan merchandise himpunan.*
-- **Head of IMALA** di *Ikatan Mahasiswa Lebak* (03/2025 - 03/2026)  
-  *Memimpin organisasi kedaerahan dalam kegiatan sosial dan literasi digital pemuda.*
+| Lokasi | Peran |
+| --- | --- |
+| `src/app/[lang]/` | Halaman dwibahasa, alias URL, galeri, studi kasus, layanan, dan CV. |
+| `src/app/api/` | Endpoint aktivitas publik GitHub dan pengiriman kontak. |
+| `src/app/portfolio.css`, `src/app/fonts.ts` | Token visual, layout responsif, animasi, mode terang, dan tipografi. |
+| `src/components/portfolio/` | Komponen halaman, navigasi, interaksi, visual hero, galeri, dan dialog. |
+| `src/data/portfolio.ts` | Profil, kontak publik, dan kelompok teknologi. |
+| `src/data/featured-projects.ts` | Studi kasus, kategori, aset, referensi repositori, dan revisi yang diperiksa. |
+| `src/data/experience.ts` | Pendidikan, pengalaman, kepemimpinan, dan pencapaian. |
+| `src/data/projects.ts`, `src/data/services.ts` | Arsip studi kasus dan layanan. |
+| `src/data/github-audit.ts`, `src/lib/github-activity.ts` | Snapshot dari API publik GitHub dan pengambilan data server. |
+| `public/images/` | Potret, visual hero, pratinjau proyek, dan Open Graph. |
 
-### Prestasi & Kompetisi Robotika:
-- 🏆 **Silver Medal**: *AI Robot Challenge Korea (ARCK)* (2024)
-- 🏆 **Bronze Medal**: *International Youth Metaverse Robot Challenge (IYMRC)* (2024)
-- 🏆 **Juara Harapan 1**: *Kontes Robot Nusantara (KRON)* (2023)
-- 🎓 Peserta *GDGoC AI/ML Weekly Class* (2025)
-- 🎓 Peserta *GDGoC Product Manager Workshop* (2025)
+Untuk menambah proyek, buat entri di `featuredProjects` dengan slug unik, kategori, isi kedua bahasa, tautan repo, dan revisi yang diperiksa. Letakkan media dalam `public/images/projects/`. Tandai jenis media sebagai `screenshot` untuk tangkapan layar atau `illustration` untuk ilustrasi. Galeri, detail, CV, dan sitemap membaca daftar proyek ini.
 
----
+Ubah `timelineItems` untuk menambah peran atau pencapaian. Gunakan jenis `certificate` untuk pencapaian atau pelatihan. Untuk memperbarui statistik cadangan, ambil data baru dari profil publik, daftar repositori publik, dan endpoint event publik GitHub, lalu catat waktu pembaruan snapshot.
 
-## 💻 Panduan Menjalankan Proyek
+## Bukti studi kasus
 
-### Kebutuhan Sistem:
-- Node.js versi 18.x atau yang lebih baru (disarankan v20+)
-- npm / pnpm / yarn
+Isi studi kasus merujuk pada kode dan dokumentasi proyek pada revisi berikut. Tombol tautan demo eksternal hanya ditampilkan ketika tujuan publiknya dapat diperiksa.
 
-### Langkah Instalasi:
-
-1. **Clone Repositori**:
-   ```bash
-   git clone https://github.com/KingVolveyRAY/Portofolio_Rayhan.git
-   cd Portofolio_Rayhan
-   ```
-
-2. **Pasang Dependensi**:
-   ```bash
-   npm install
-   ```
-
-3. **Jalankan Server Lokal (Development)**:
-   ```bash
-   npm run dev
-   ```
-   Buka peramban Anda di [http://localhost:3000](http://localhost:3000).
-
-4. **Kompilasi Build Produksi**:
-   ```bash
-   npm run build
-   npm run start
-   ```
-
-5. **Skrip Otomatisasi Git**:
-   ```bash
-   npm run push    # Langsung add, commit, dan push perubahan ke GitHub
-   npm run sync    # Mengaktifkan daemon pemantau auto-push secara realtime
-   ```
-
----
-
-## 📬 Saluran Komunikasi
-
-Tertarik mendiskusikan peluang **magang (internship)**, kolaborasi proyek freelance, atau workshop robotika? Hubungi saya melalui saluran berikut:
-
-- 📧 **Email**: [rayhanramadan402@gmail.com](mailto:rayhanramadan402@gmail.com)
-- 💬 **WhatsApp**: [+62 857-7641-8145](https://wa.me/6285776418145)
-- 🐙 **GitHub**: [github.com/KingVolveyRAY](https://github.com/KingVolveyRAY)
-- 💼 **LinkedIn**: [linkedin.com/in/muhammad-rayhan-ramadhan](https://linkedin.com/in/muhammad-rayhan-ramadhan)
-- 📍 **Lokasi**: Jakarta / Tangerang Selatan, Banten, Indonesia
-
-<br />
-
-<div align="center">
-  <sub>Hak Cipta © 2026 Muhammad Rayhan Ramadhan. Seluruh hak cipta dilindungi.</sub>
-</div>
+| Proyek | Revisi yang diperiksa |
+| --- | --- |
+| Kelola | [`5d66c92`](https://github.com/KingVolveyRAY/umkm-management-tools/tree/5d66c92cbd4ceaf954b73582c3b61bc64dda527f) |
+| RoboLab | [`c322582`](https://github.com/KingVolveyRAY/Robotic-inventory-club/tree/c3225829bdd9de76afd4209191cc759723f7053e) |
+| Portofolio | [`5a4ba4e`](https://github.com/KingVolveyRAY/Portofolio_Rayhan/tree/5a4ba4e24b002f3fb23c12edd7e8ffbff05a2918) |
+| VegiWash | [`ec26cd1`](https://github.com/KingVolveyRAY/VegiWash/tree/ec26cd128a42e0377ffb684f07aad50a45ea3c9d) |
+| PawSense | [`b671284`](https://github.com/KingVolveyRAY/web-smart-cat-feeder/tree/b671284fa917239b749deb40681c58ac01b0762e) |
+| Smart Monitoring Garden | [`394c521`](https://github.com/KingVolveyRAY/Smart-Monitoring-Garden/tree/394c5218ed7382f377652948e2f0f10f56719e13) |

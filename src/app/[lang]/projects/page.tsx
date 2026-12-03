@@ -1,3 +1,1 @@
-import ProjectsPage from '../proyek/page';
-
-export default ProjectsPage;
+export { ProjectArchivePage as default, projectArchiveMetadata as generateMetadata } from '@/components/portfolio/ProjectPages';

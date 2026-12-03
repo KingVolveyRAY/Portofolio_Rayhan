@@ -1,3 +1,1 @@
-import ServicesPage from '../layanan/page';
-
-export default ServicesPage;
+export { ServicesPage as default, servicesMetadata as generateMetadata } from '@/components/portfolio/ServicesPage';

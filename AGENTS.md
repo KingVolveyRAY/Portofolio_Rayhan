@@ -7,3 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## GitHub sync
+
+After completing and validating a requested change in this repository, commit the files that belong to the task and push to `origin/main` using `git push origin HEAD:refs/heads/main`. The Cloud checkout can be named `work`. Use fast-forward pushes, preserve unrelated working-tree changes, and honor any branch or publication instructions from the user.

@@ -1,34 +1,21 @@
-import { MetadataRoute } from 'next';
-import { projects } from '@/data/projects';
+import type { MetadataRoute } from 'next';
+import { featuredProjects, projectPath } from '@/data/featured-projects';
+import { languages } from '@/data/portfolio';
+import { siteUrl } from '@/lib/site-metadata';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://rayhanramadhan.dev';
-  const languages = ['id', 'en'];
-  const routes = ['', '/proyek', '/layanan', '/tentang', '/kontak', '/cv'];
+  const base = siteUrl();
+  const localized = (id: string, en: string) =>
+    languages.map((language) => ({
+      url: base + (language === 'id' ? id : en),
+      alternates: { languages: { id: base + id, en: base + en } },
+    }));
 
-  const sitemapEntries: MetadataRoute.Sitemap = [];
-
-  const staticDate = new Date('2026-11-19T00:00:00Z');
-
-  languages.forEach((lang) => {
-    routes.forEach((route) => {
-      sitemapEntries.push({
-        url: `${baseUrl}/${lang}${route}`,
-        lastModified: staticDate,
-        changeFrequency: 'weekly',
-        priority: route === '' ? 1.0 : 0.8,
-      });
-    });
-
-    projects.forEach((p) => {
-      sitemapEntries.push({
-        url: `${baseUrl}/${lang}/proyek/${p.slug}`,
-        lastModified: staticDate,
-        changeFrequency: 'monthly',
-        priority: 0.9,
-      });
-    });
-  });
-
-  return sitemapEntries;
+  return [
+    ...localized('/id', '/en'),
+    ...localized(projectPath('id'), projectPath('en')),
+    ...localized('/id/layanan', '/en/services'),
+    ...localized('/id/cv', '/en/cv'),
+    ...featuredProjects.flatMap(({ slug }) => localized(projectPath('id', slug), projectPath('en', slug))),
+  ];
 }
