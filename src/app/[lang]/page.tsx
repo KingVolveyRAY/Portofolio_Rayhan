@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { GitHubPanel } from '@/components/portfolio/GitHubPanel';
 import { Hero } from '@/components/portfolio/Hero';
 import { SectionHeading } from '@/components/portfolio/Primitives';
-import { About, Achievements, Contact, Experience, MoreProjectsLink } from '@/components/portfolio/Sections';
+import { About, Achievements, Certifications, Contact, Experience, MoreProjectsLink } from '@/components/portfolio/Sections';
 import { Showcase } from '@/components/portfolio/Showcase';
 import { Skills } from '@/components/portfolio/Skills';
 import { projectPath } from '@/data/featured-projects';
@@ -33,7 +33,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <section className="section projects-section" id="projects" aria-label={localText(lang, 'Proyek pilihan', 'Selected projects')}>
         <div className="container">
           <div className="section-heading-row">
-            <SectionHeading label={localText(lang, 'PROYEK PILIHAN', 'SELECTED WORK')} title={localText(lang, 'Dari ide ke sistem.', 'From ideas to systems.')} description={localText(lang, 'Studi kasus aplikasi web, perangkat IoT, dan robotika.', 'Case studies across web applications, connected devices, and robotics.')} />
+            <SectionHeading label={localText(lang, 'PROYEK PILIHAN', 'SELECTED WORK')} title={localText(lang, 'Dari ide ke sistem.', 'From ideas to systems.')} description={localText(lang, 'Studi kasus aplikasi web, seluler, IoT, dan robotika.', 'Case studies in web apps, mobile apps, IoT, and robotics.')} />
             <MoreProjectsLink href={projectPath(lang)} language={lang} />
           </div>
           <Showcase language={lang} />
@@ -49,6 +49,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       </section>
       <Experience language={lang} />
       <Achievements language={lang} />
+      <Certifications language={lang} />
       <Contact language={lang} canSend={Boolean(smtp)} email={email} whatsapp={whatsapp} />
     </>
   );

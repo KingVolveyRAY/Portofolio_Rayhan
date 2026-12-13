@@ -1,10 +1,9 @@
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from 'lucide-react';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { GithubIcon } from '@/components/Icons';
 import { categories, featuredProjects, projectPath, projectRepository } from '@/data/featured-projects';
 import { isLanguage, localText } from '@/data/portfolio';
-import { projects as archiveProjects } from '@/data/projects';
 import { siteMetadata } from '@/lib/site-metadata';
 import type { Language } from '@/types';
 import { ExternalLink, Tags } from './Primitives';
@@ -14,12 +13,17 @@ import { Showcase } from './Showcase';
 type LocaleParams = { params: Promise<{ lang: string }> };
 type DetailParams = { params: Promise<{ lang: string; slug: string }> };
 
+const previousProjectSlugs = new Map([
+  ['dashboard-kualitas-air', 'vegiwash'],
+  ['peminjaman-mandala-robotics', 'robolab-inventory'],
+]);
+
 export async function projectArchiveMetadata({ params }: LocaleParams) {
   const { lang } = await params;
   if (!isLanguage(lang)) notFound();
   return siteMetadata(lang, { id: projectPath('id'), en: projectPath('en') },
     localText(lang, 'Proyek | Rayhan', 'Projects | Rayhan'),
-    localText(lang, 'Studi kasus aplikasi web, IoT, dan robotika.', 'Case studies in web applications, IoT, and robotics.'));
+    localText(lang, 'Studi kasus aplikasi web, seluler, IoT, dan robotika.', 'Case studies in web apps, mobile apps, IoT, and robotics.'));
 }
 
 export async function ProjectArchivePage({ params }: LocaleParams) {
@@ -30,43 +34,32 @@ export async function ProjectArchivePage({ params }: LocaleParams) {
       <div className="subpage-intro">
         <Link className="text-link back-link" href={'/' + lang + '#projects'}><ArrowLeft size={17} aria-hidden="true" /> {localText(lang, 'Beranda', 'Home')}</Link>
         <h1>{localText(lang, 'Galeri proyek.', 'Project gallery.')}</h1>
-        <p>{localText(lang, 'Studi kasus aplikasi web, perangkat terhubung, dan robotika.', 'Case studies across web applications, connected devices, and robotics.')}</p>
+        <p>{localText(lang, 'Studi kasus aplikasi web, seluler, IoT, dan robotika dengan repositori GitHub.', 'Case studies in web apps, mobile apps, IoT, and robotics with GitHub repositories.')}</p>
       </div>
       <Showcase language={lang} archive />
-      <section className="project-archive-links">
-        <h2>{localText(lang, 'Arsip studi kasus', 'Case study archive')}</h2>
-        <ul>
-          {archiveProjects.map((project) => (
-            <li key={project.slug}><Link href={projectPath(lang, project.slug)}>{project.title[lang]}<ArrowUpRight size={17} aria-hidden="true" /></Link></li>
-          ))}
-        </ul>
-      </section>
     </div>
   );
 }
 
 export function projectStaticParams() {
-  return [...featuredProjects, ...archiveProjects].map(({ slug }) => ({ slug }));
+  const current = featuredProjects.map(({ slug }) => slug);
+  return [...current, ...previousProjectSlugs.keys()].map((slug) => ({ slug }));
 }
 
-function findProject(slug: string) {
-  return {
-    featured: featuredProjects.find((item) => item.slug === slug),
-    archived: archiveProjects.find((item) => item.slug === slug),
-  };
+function findProject(language: Language, slug: string) {
+  const replacement = previousProjectSlugs.get(slug);
+  if (replacement) permanentRedirect(projectPath(language, replacement));
+  const project = featuredProjects.find((item) => item.slug === slug);
+  if (!project) notFound();
+  return project;
 }
 
 export async function projectDetailMetadata({ params }: DetailParams) {
   const { lang, slug } = await params;
   if (!isLanguage(lang)) notFound();
-  const { featured, archived } = findProject(slug);
-  const title = featured?.title ?? archived?.title[lang];
-  const description = featured?.summary[lang] ?? archived?.summary[lang];
-
-  if (!title || !description) notFound();
-
-  const metadata = siteMetadata(lang, { id: projectPath('id', slug), en: projectPath('en', slug) }, title + ' | Rayhan', description);
-  const image = featured?.detailCover ?? featured?.cover;
+  const project = findProject(lang, slug);
+  const metadata = siteMetadata(lang, { id: projectPath('id', slug), en: projectPath('en', slug) }, project.title + ' | Rayhan', project.summary[lang]);
+  const image = project.detailCover ?? project.cover;
   if (image && metadata.openGraph) metadata.openGraph.images = [{ url: image.src, alt: image.alt[lang] }];
   return metadata;
 }
@@ -82,28 +75,7 @@ function BackToProjects({ language }: { language: Language }) {
 export async function ProjectDetailPage({ params }: DetailParams) {
   const { lang, slug } = await params;
   if (!isLanguage(lang)) notFound();
-  const { featured, archived } = findProject(slug);
-  if (!featured) {
-    if (!archived) notFound();
-    const study = archived.caseStudy;
-    return (
-      <article className="container subpage detail">
-        <BackToProjects language={lang} />
-        <header className="subpage-intro">
-          <p className="eyebrow">{localText(lang, 'ARSIP PORTOFOLIO', 'PORTFOLIO ARCHIVE')}</p>
-          <h1>{archived.title[lang]}</h1>
-          <p>{archived.summary[lang]}</p>
-          <Tags items={archived.stack} />
-        </header>
-        <div className="detail-content">
-          <DetailBlock title={localText(lang, 'Latar belakang', 'Background')} paragraphs={[study.context[lang], study.roleDetail[lang]]} />
-          <DetailBlock title={localText(lang, 'Arsitektur', 'Architecture')} paragraphs={[study.architecture.description[lang]]} />
-          <section className="detail-block"><h2>{localText(lang, 'Fitur utama', 'Main features')}</h2><ul className="detail-features">{study.features[lang].map((feature) => <li key={feature}><Check size={17} aria-hidden="true" />{feature}</li>)}</ul></section>
-        </div>
-      </article>
-    );
-  }
-
+  const featured = findProject(lang, slug);
   const repo = projectRepository(featured);
   const next = featuredProjects[(featuredProjects.indexOf(featured) + 1) % featuredProjects.length];
 
@@ -117,6 +89,9 @@ export async function ProjectDetailPage({ params }: DetailParams) {
         <Tags items={featured.stack} />
         <div className="detail-actions">
           <ExternalLink href={repo} className="button button-secondary"><GithubIcon />{localText(lang, 'Repositori GitHub', 'GitHub repository')}</ExternalLink>
+          {featured.demoUrl && (
+            <ExternalLink href={featured.demoUrl} className="button button-primary">{localText(lang, 'Buka aplikasi', 'Open application')}</ExternalLink>
+          )}
           {featured.slug === 'portfolio-rayhan' && <Link href={'/' + lang} className="button button-primary">{localText(lang, 'Lihat portofolio', 'View portfolio')}<ArrowUpRight size={17} aria-hidden="true" /></Link>}
           {featured.accessRequired && <span className="muted">{localText(lang, 'Akses GitHub mungkin diperlukan.', 'GitHub access may be required.')}</span>}
         </div>

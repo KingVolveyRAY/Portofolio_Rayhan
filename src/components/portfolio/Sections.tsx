@@ -1,12 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUp, ArrowUpRight, CircuitBoard, GraduationCap, Mail, MapPin, Medal, Trophy, UsersRound } from 'lucide-react';
+import { ArrowRight, ArrowUp, ArrowUpRight, BadgeCheck, CircuitBoard, GraduationCap, Mail, MapPin, Medal, Trophy, UsersRound } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, WhatsAppIcon } from '@/components/Icons';
+import { certifications } from '@/data/certifications';
 import { timelineItems } from '@/data/experience';
 import { localText, profile } from '@/data/portfolio';
 import type { Language } from '@/types';
 import { ContactForm } from './ContactForm';
-import { Monogram, SectionHeading, Tags } from './Primitives';
+import { ExternalLink, Monogram, SectionHeading, Tags } from './Primitives';
 
 export function About({ language }: { language: Language }) {
   return (
@@ -85,6 +86,50 @@ export function Achievements({ language }: { language: Language }) {
             </li>
           );
         })}
+      </ul>
+    </section>
+  );
+}
+
+export function Certifications({ language }: { language: Language }) {
+  const title = localText(language, 'Lisensi dan sertifikasi', 'Licenses and certifications');
+  const formatter = new Intl.DateTimeFormat(language === 'id' ? 'id-ID' : 'en-GB', {
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+  const formatMonth = (date: string) => formatter.format(new Date(date + '-01T00:00:00Z'));
+
+  return (
+    <section className="section section-compact container" id="certifications" aria-label={title}>
+      <div className="section-heading-row">
+        <SectionHeading title={title} />
+        <ExternalLink href={profile.linkedin} className="button button-secondary">
+          <LinkedinIcon />{localText(language, 'Lihat di LinkedIn', 'View on LinkedIn')}
+        </ExternalLink>
+      </div>
+      <ul className="certification-grid">
+        {certifications.map(({ title, issuer, topic, issued, expires, credentialUrl }) => (
+          <li className="surface certification" key={title} data-spotlight data-reveal>
+            <div className="certification-meta">
+              <span className="panel-icon"><BadgeCheck size={21} aria-hidden="true" /></span>
+              <span className="mono">{topic[language]}</span>
+            </div>
+            <h3>{title}</h3>
+            <p className="certification-issuer">{issuer}</p>
+            <p className="certification-dates">
+              {localText(language, 'Diterbitkan', 'Issued')} <time dateTime={issued}>{formatMonth(issued)}</time>
+              {expires && (
+                <span>{localText(language, 'Berlaku hingga', 'Valid until')} <time dateTime={expires}>{formatMonth(expires)}</time></span>
+              )}
+            </p>
+            {credentialUrl && (
+              <ExternalLink href={credentialUrl}>
+                <span>{localText(language, 'Lihat kredensial', 'View credential')}<span className="sr-only"> — {title}</span></span>
+              </ExternalLink>
+            )}
+          </li>
+        ))}
       </ul>
     </section>
   );

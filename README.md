@@ -1,6 +1,6 @@
 # Portofolio Muhammad Rayhan Ramadhan
 
-Portofolio dwibahasa untuk memperkenalkan pekerjaan saya di pengembangan web, IoT, sistem tertanam, dan robotika. Halaman utama menyatukan profil, studi kasus, keahlian, aktivitas GitHub, pengalaman, dan kontak. Galeri proyek dan CV memiliki halaman tersendiri.
+Portofolio dwibahasa untuk memperkenalkan pekerjaan saya di pengembangan web, IoT, sistem tertanam, dan robotika. Halaman utama menyatukan profil, studi kasus, keahlian, aktivitas GitHub, pengalaman, sertifikasi, dan kontak. Galeri proyek dan CV memiliki halaman tersendiri.
 
 Portofolio menggunakan Next.js App Router, React, TypeScript, Tailwind CSS, dan Lucide. Space Grotesk, Inter, dan JetBrains Mono disajikan secara lokal. Ilustrasi hero menggunakan WebP dengan orbit dan partikel berperspektif tiga dimensi di Canvas. Modul Canvas dimuat sesuai kemampuan perangkat dan pengaturan gerak. Animasi CSS dan Intersection Observer mengikuti pengaturan gerak perangkat. Data konten tersimpan di repositori, sehingga portofolio dapat dijalankan tanpa database.
 
@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Kunjungi `http://localhost:3000`. Rute utama `/id` dan `/en` menyediakan versi bahasa Indonesia dan Inggris. Galeri tersedia di `/id/proyek` dan `/en/projects`. Rute proyek lama tetap dapat dibuka melalui bagian arsip galeri. CV tersedia di `/id/cv` dan `/en/cv`, dengan tombol cetak atau simpan sebagai PDF melalui peramban.
+Kunjungi `http://localhost:3000`. Rute utama `/id` dan `/en` menyediakan versi bahasa Indonesia dan Inggris. Galeri tersedia di `/id/proyek` dan `/en/projects`. CV tersedia di `/id/cv` dan `/en/cv`, dengan tombol cetak atau simpan sebagai PDF melalui peramban.
 
 ```bash
 npm run lint
@@ -63,13 +63,13 @@ Tambahkan `SITE_URL` jika memakai domain publik khusus. Masukkan variabel GitHub
 | `src/data/portfolio.ts` | Profil, kontak publik, dan kelompok teknologi. |
 | `src/data/featured-projects.ts` | Studi kasus, kategori, aset, referensi repositori, dan revisi yang diperiksa. |
 | `src/data/experience.ts` | Pendidikan, pengalaman, kepemimpinan, dan pencapaian. |
-| `src/data/projects.ts`, `src/data/services.ts` | Arsip studi kasus dan layanan. |
+| `src/data/certifications.ts`, `src/data/services.ts` | Lisensi dan sertifikasi pilihan serta layanan. |
 | `src/data/github-audit.ts`, `src/lib/github-activity.ts` | Snapshot dari API publik GitHub dan pengambilan data server. |
 | `public/images/` | Potret, visual hero, pratinjau proyek, dan Open Graph. |
 
 Untuk menambah proyek, buat entri di `featuredProjects` dengan slug unik, kategori, isi kedua bahasa, tautan repo, dan revisi yang diperiksa. Letakkan media dalam `public/images/projects/`. Tandai jenis media sebagai `screenshot` untuk tangkapan layar atau `illustration` untuk ilustrasi. Galeri, detail, CV, dan sitemap membaca daftar proyek ini.
 
-Ubah `timelineItems` untuk menambah peran atau pencapaian. Gunakan jenis `certificate` untuk pencapaian atau pelatihan. Untuk memperbarui statistik cadangan, ambil data baru dari profil publik, daftar repositori publik, dan endpoint event publik GitHub, lalu catat waktu pembaruan snapshot.
+Ubah `timelineItems` untuk menambah peran atau pencapaian. Gunakan jenis `certificate` untuk pencapaian atau pelatihan pada linimasa. Entri lisensi dan sertifikasi di beranda dibaca dari `src/data/certifications.ts`. Untuk memperbarui statistik cadangan, ambil data baru dari profil publik, daftar repositori publik, dan endpoint event publik GitHub, lalu catat waktu pembaruan snapshot.
 
 ## Bukti studi kasus
 
@@ -77,9 +77,12 @@ Isi studi kasus merujuk pada kode dan dokumentasi proyek pada revisi berikut. To
 
 | Proyek | Revisi yang diperiksa |
 | --- | --- |
-| Kelola | [`5d66c92`](https://github.com/KingVolveyRAY/umkm-management-tools/tree/5d66c92cbd4ceaf954b73582c3b61bc64dda527f) |
+| Dashboard Kost Isnina | [`8682b60`](https://github.com/KingVolveyRAY/Dashboard-Kost-Isnina/tree/8682b60ca80db290b2b463b006458cdfb2392c91) |
+| SakuKu | [`a047f65`](https://github.com/KingVolveyRAY/Sakuku/tree/a047f65d874f486ecedf12e6f446bbc1e5bb2cc7) |
 | RoboLab | [`c322582`](https://github.com/KingVolveyRAY/Robotic-inventory-club/tree/c3225829bdd9de76afd4209191cc759723f7053e) |
-| Portofolio | [`5a4ba4e`](https://github.com/KingVolveyRAY/Portofolio_Rayhan/tree/5a4ba4e24b002f3fb23c12edd7e8ffbff05a2918) |
-| VegiWash | [`ec26cd1`](https://github.com/KingVolveyRAY/VegiWash/tree/ec26cd128a42e0377ffb684f07aad50a45ea3c9d) |
-| PawSense | [`b671284`](https://github.com/KingVolveyRAY/web-smart-cat-feeder/tree/b671284fa917239b749deb40681c58ac01b0762e) |
+| PawSense | [`b6f2ce5`](https://github.com/KingVolveyRAY/web-smart-cat-feeder/tree/b6f2ce5af3dc0f9de305a4dbbd2a081dc0c3a4a8) |
+| Kelola | [`d9d7ae7`](https://github.com/KingVolveyRAY/umkm-management-tools/tree/d9d7ae7b465ea18c15013eff39f587e81f0a85c0) |
+| WoodGuard 2.0 | [`eb5288a`](https://github.com/KingVolveyRAY/WoodGuard2.0/tree/eb5288abd855c7fdf34ca0d5df68ee0c0666082f) |
+| VegiWash | [`8ae8ae3`](https://github.com/KingVolveyRAY/VegiWash/tree/8ae8ae3678dedb35a54316a6528894dc0c2940fe) |
+| Portofolio | [`ae55829`](https://github.com/KingVolveyRAY/Portofolio_Rayhan/tree/ae55829de7f6fb846e1c74a98fd546126184c3ef) |
 | Smart Monitoring Garden | [`394c521`](https://github.com/KingVolveyRAY/Smart-Monitoring-Garden/tree/394c5218ed7382f377652948e2f0f10f56719e13) |

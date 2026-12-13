@@ -12,7 +12,7 @@ export const profile = {
   name: 'Muhammad Rayhan Ramadhan',
   handle: 'KingVolveyRAY',
   github: 'https://github.com/KingVolveyRAY',
-  linkedin: 'https://www.linkedin.com/in/muhammad-rayhan-ramadhan',
+  linkedin: 'https://www.linkedin.com/in/muhammad-rayhan-ramadan/',
   email: 'rayhanramadan402@gmail.com',
   location: 'Jakarta / Tangerang Selatan, Indonesia',
   school: 'UIN Syarif Hidayatullah Jakarta',
@@ -29,6 +29,7 @@ export const navigation = [
   { id: 'projects', label: { id: 'Proyek', en: 'Projects' } },
   { id: 'skills', label: { id: 'Keahlian', en: 'Skills' } },
   { id: 'experience', label: { id: 'Pengalaman', en: 'Experience' } },
+  { id: 'certifications', label: { id: 'Sertifikasi', en: 'Certifications' } },
   { id: 'contact', label: { id: 'Kontak', en: 'Contact' } },
 ] as const;
 

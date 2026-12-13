@@ -10,50 +10,6 @@ export interface LocalizedList {
   en: string[];
 }
 
-export interface ProjectMetric {
-  label: LocalizedString;
-  value: string;
-}
-
-export interface TechDecision {
-  tech: string;
-  reason: LocalizedString;
-}
-
-export interface ProjectChallenge {
-  problem: LocalizedString;
-  solution: LocalizedString;
-}
-
-export interface ProjectCaseStudy {
-  context: LocalizedString;
-  roleDetail: LocalizedString;
-  features: LocalizedList;
-  architecture: {
-    description: LocalizedString;
-    techDecisions: TechDecision[];
-  };
-  challenges: ProjectChallenge[];
-  results: LocalizedString;
-  metrics?: ProjectMetric[];
-}
-
-export interface Project {
-  slug: string;
-  title: LocalizedString;
-  summary: LocalizedString;
-  category: 'IoT & Web' | 'IoT' | 'Web App' | 'Backend';
-  stack: string[];
-  role: LocalizedString;
-  status: 'completed' | 'in-progress' | 'prototype';
-  featured: boolean;
-  featuredOrder?: number;
-  repoUrl: string;
-  demoUrl?: string;
-  coverImage: string;
-  caseStudy: ProjectCaseStudy;
-}
-
 export interface SkillItem {
   name: string;
   level: string;
