@@ -1,8 +1,8 @@
 import { profile } from '@/data/portfolio';
 
 type Copy = { id: string; en: string };
-export type ProjectCategory = 'web' | 'mobile' | 'iot' | 'robotics';
-export type ProjectVisual = 'kost' | 'sakuku' | 'woodguard' | 'kelola' | 'robolab' | 'portfolio' | 'vegiwash' | 'pawsense' | 'garden';
+export type ProjectCategory = 'web' | 'game' | 'creative' | 'mobile' | 'iot' | 'robotics';
+export type ProjectVisual = 'juragan' | 'videomaker' | 'undak' | 'kost' | 'sakuku' | 'woodguard' | 'kelola' | 'robolab' | 'portfolio' | 'vegiwash' | 'pawsense' | 'garden';
 
 interface ProjectMedia {
   src: string;
@@ -17,6 +17,7 @@ export interface FeaturedProject {
   revision: string;
   category: ProjectCategory;
   visual: ProjectVisual;
+  inDevelopment?: boolean;
   summary: Copy;
   problem: Copy;
   solution: Copy;
@@ -35,12 +36,82 @@ const copy = (id: string, en: string): Copy => ({ id, en });
 
 export const categories: Record<ProjectCategory, Copy> = {
   web: copy('Aplikasi Web', 'Web Applications'),
+  game: copy('Game', 'Games'),
+  creative: copy('Animasi & Video', 'Animation & Video'),
   mobile: copy('Aplikasi Seluler', 'Mobile Applications'),
   iot: copy('Sistem IoT', 'IoT Systems'),
   robotics: copy('Robotika', 'Robotics'),
 };
 
 export const featuredProjects: FeaturedProject[] = [
+  {
+    slug: 'juragan-nusantara',
+    title: 'Juragan Nusantara 2.0',
+    repo: 'JuraganNusantara_2.0',
+    revision: 'b19bafe4ee7ca0bcd3f92531766f131b85c6a331',
+    category: 'game',
+    visual: 'juragan',
+    demoUrl: 'https://juragan-nusantara-2-0.vercel.app/',
+    summary: copy('Game papan lempar dadu monopoli 2-6 pemain bernuansa legenda dan kota-kota Nusantara dengan mode online dan obrolan suara.', 'A 2-6 player Nusantara-themed Monopoly board game with online multiplayer rooms, ranked league, and voice chat.'),
+    problem: copy('Permainan papan multipemain berbasis web sering terasa lambat di layar ponsel dan sulit menjaga sinkronisasi giliran ketika pemain keluar-masuk ruang online.', 'Browser-based multiplayer board games often feel cramped on mobile screens and struggle to keep turn state synchronized when players disconnect or rejoin.'),
+    solution: copy('Juragan Nusantara Edisi Pusaka dibangun sebagai web app dan PWA responsif dengan papan yang bisa diputar 90 derajat, 4 mode permainan (Bot, Lokal, Ruang Online, Ranked Elo), obrolan teks, emote, serta obrolan suara WebRTC.', 'Juragan Nusantara Pusaka Edition runs as a responsive web app and PWA with a 90-degree rotatable board, four game modes (Bot, Local, Online Room, Ranked Elo), text chat, emotes, and WebRTC voice chat.'),
+    features: [
+      copy('2-6 pemain dengan 28 petak kota Nusantara, 51 karakter dengan jurus aktif/bawaan, 21 jimat, 17 dadu, dan 10 peta', '2-6 players across 28 Nusantara city tiles, 51 characters with active and passive skills, 21 charms, 17 dice, and 10 maps'),
+      copy('Ruang online berkode 6 karakter, mode Ranked berbasis Elo, serta fitur kembali ke ruang dan pengambilalihan bot otomatis', 'Six-character online room codes, Elo-based Ranked duels, rejoin support, and automatic bot takeover on timeouts'),
+      copy('Chat ruang, emote papan, obrolan suara WebRTC, dan sinkronisasi progres profil via Neon PostgreSQL', 'Room text chat, board emotes, WebRTC voice chat, and cloud profile progression synced via Neon PostgreSQL'),
+    ],
+    stack: ['JavaScript', 'HTML5', 'CSS3', 'WebRTC', 'Vercel Functions', 'Neon PostgreSQL', 'PWA'],
+    architecture: ['Browser Canvas & Board UI', 'Vercel Serverless API + WebRTC', 'Neon PostgreSQL'],
+    challenge: copy('Server harus memvalidasi giliran, menyembunyikan kartu rahasia, dan menyerahkan kendali ke bot bila pemain tidak merespons 65 detik sambil tetap mengizinkan pemain mengambil alih kembali di perangkat yang sama.', 'The server validates every turn, hides private cards, and delegates control to a bot after 65 seconds of inactivity while letting the player seamlessly reclaim their seat.'),
+    status: copy('Rilis v6.0.1 aktif dimainkan langsung di browser melalui Vercel dan dapat dipasang sebagai PWA.', 'Release v6.0.1 is live in the browser on Vercel and installable as a PWA.'),
+    cover: { src: '/images/projects/juragan-nusantara.webp', type: 'screenshot', alt: copy('Lobi Juragan Nusantara 2.0 menampilkan karakter Gatotkaca dan latar Nusantara', 'Juragan Nusantara 2.0 lobby showcasing Gatotkaca against a Nusantara backdrop') },
+    detailCover: { src: '/images/projects/juragan-nusantara-board.webp', type: 'screenshot', alt: copy('Papan permainan enam pemain Juragan Nusantara 2.0 dengan landmark kota', 'Six-player Juragan Nusantara 2.0 game board with city landmarks') },
+  },
+  {
+    slug: 'video-maker-studio',
+    title: 'Video Maker Studio',
+    repo: 'Video-Maker',
+    revision: 'b1e6ae3e3bcf47a7268b62798f35d25bec35b30f',
+    category: 'creative',
+    visual: 'videomaker',
+    summary: copy('Studio produksi konten animasi dan video vertikal 9:16 berbasis kode menggunakan Remotion, Three.js, dan analisis audio FFT/BPM.', 'A code-driven 9:16 vertical animation and video production studio built with Remotion, Three.js, and real-time FFT/BPM audio analysis.'),
+    problem: copy('Produksi konten animasi vertikal yang sinkron dengan ketukan musik, konsisten di area aman ponsel, dan mudah didaur ulang membutuhkan alur kerja yang dapat diprogram ulang.', 'Producing beat-synced vertical animations that stay within mobile safe zones and remain reusable across songs requires a programmable production workflow.'),
+    solution: copy('Repositori disusun sebagai modular content engine dengan 5 gaya template (Webtoon Interactive POV, 2D Character Storytelling, 3D Cel-Shaded Cinema, 35mm Anamorphic Montage, dan Music UI 60 FPS) dilengkapi gerbang QA visual dan mastering FFmpeg BT.709.', 'The repository acts as a modular content engine with five template styles (Webtoon Interactive POV, 2D Character Storytelling, 3D Cel-Shaded Cinema, 35mm Anamorphic Montage, and 60 FPS Music UI), backed by visual QA gates and FFmpeg BT.709 mastering.'),
+    features: [
+      copy('Ekstraksi BPM, energi RMS, dan spektrum 12-band FFT per frame untuk menggerakkan equalizer, partikel, dan camera punch sesuai ketukan audio', 'Per-frame BPM, RMS energy, and 12-band FFT extraction driving equalizers, particles, and beat-locked camera punches'),
+      copy('Arsitektur animasi tanpa jump-cut berbasis waktu global kontinu dan dukungan adegan 3D cel-shaded melalui @remotion/three', 'Zero-jump continuous global-time motion architecture with 3D cel-shaded scenes via @remotion/three'),
+      copy('Pipeline 5 tahap dari pre-flight ffprobe, storyboard, render frame QA, hingga mastering MP4 H.264 High BT.709 siap unggah', 'Five-stage pipeline covering ffprobe pre-flight, storyboarding, visual QA frames, and H.264 High BT.709 MP4 mastering'),
+    ],
+    stack: ['Remotion 4', 'React 19', 'TypeScript', 'Three.js', 'FFmpeg', 'FFT Audio'],
+    architecture: ['Audio FFT/BPM Analysis', 'Remotion + Three.js Scenes', 'Visual QA & FFmpeg Mastering'],
+    challenge: copy('Menjaga transisi lintas babak tetap mulus tanpa lonjakan frame maupun flicker serta memastikan seluruh teks terbaca aman di area layar Instagram Reels.', 'Keeping cross-scene transitions smooth without frame jumps or flicker while ensuring all typography remains legible inside Instagram Reels safe zones.'),
+    status: copy('Aktif digunakan dengan 12 video Reels siap unggah dan template modular yang terus dikembangkan di repositori.', 'Actively used with 12 ready-to-post Reels renders and modular templates maintained in the repository.'),
+    cover: { src: '/images/projects/video-maker.webp', type: 'screenshot', alt: copy('Empat gaya visual hasil render Video Maker Studio: Interactive POV, 2D Storytelling, 3D Cel-Shaded, dan Music UI', 'Four rendered styles from Video Maker Studio: Interactive POV, 2D Storytelling, 3D Cel-Shaded, and Music UI') },
+  },
+  {
+    slug: 'undak-embun',
+    title: 'Undak Embun',
+    repo: 'undak-embun-game',
+    revision: 'a62cf16a011f65002cf79e10a6810f598fc6cc05',
+    category: 'game',
+    visual: 'undak',
+    inDevelopment: true,
+    demoUrl: 'https://undak-embun.vercel.app/',
+    summary: copy('Game RPG simulasi kehidupan dan bertani 2D bernuansa pedesaan Nusantara yang terinspirasi Stardew Valley. Saat ini masih dalam tahap pengembangan.', 'A 2D top-down Nusantara farming and life-simulation RPG inspired by Stardew Valley. Currently in active development.'),
+    problem: copy('Membangun dunia simulasi kehidupan 2D dengan banyak zona terhubung, siklus musim tropis, kustomisasi karakter, dan penyimpanan lintas perangkat membutuhkan arsitektur game web yang rapi.', 'Building a multi-zone 2D life-simulation world with tropical seasons, character customization, and cross-device saves requires a clean web game architecture.'),
+    solution: copy('Undak Embun menggabungkan mesin WebGL Phaser 4 dan peta JSON Tiled 1.10 di dalam Next.js 16 dengan tema pedesaan Indonesia (Rumah Limasan, Sawah Berundak Subak, Pranata Mangsa, Gua Tambang, Bus Desa, dan Neon Cloud Save).', 'Undak Embun pairs a Phaser 4 WebGL engine and Tiled 1.10 JSON tilemaps inside Next.js 16 with Indonesian village themes (Limasan house, Subak terraced farms, Pranata Mangsa seasons, mining caves, village bus, and Neon Cloud Save).'),
+    features: [
+      copy('Kustomisasi karakter Nusantara (Caping, Iket, Peci, Kerudung), penamaan ladang, dan 7 wilayah terhubung dengan transisi mulus', 'Nusantara character customization (Caping, Iket, Peci, Kerudung), custom farm naming, and seven connected zones'),
+      copy('Sawah berundak, penambangan gua bertingkat dengan audio menggema Web Audio API, penempaan 5 pedang dan upgrade alat Lv.1-5', 'Terraced farming, multi-level mining caves with spatial Web Audio echo, five forgeable swords, and Lv.1-5 tool upgrades'),
+      copy('Aplikasi PWA adaptif untuk PC maupun ponsel dengan multi-slot simpanan lokal dan Neon Postgres Cloud Save', 'Adaptive PWA for desktop and mobile with multi-slot local saves and Neon Postgres Cloud Save'),
+    ],
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Phaser 4', 'Tiled JSON', 'Neon PostgreSQL', 'Tailwind CSS', 'Vitest'],
+    architecture: ['Phaser 4 WebGL + Tiled Maps', 'Next.js App Router + PWA', 'Local Slots + Neon Cloud Save'],
+    challenge: copy('Menyelaraskan peta tilemap autotiled, interaksi antar-zona, audio spasial, serta sistem simpanan lokal dan cloud selama pengembangan bertahap menuju v2.2-v2.4.', 'Coordinating autotiled tilemaps, cross-zone transitions, spatial audio, and dual local/cloud saves across iterative roadmap milestones toward v2.2-v2.4.'),
+    status: copy('Masih dalam tahap pengembangan aktif (pratinjau v2.1 sudah dapat dicoba di Vercel; fitur lanjutan mengikuti roadmap di repositori).', 'Actively in development (v2.1 playable preview is live on Vercel; upcoming milestones follow the repository roadmap).'),
+    cover: { src: '/images/projects/undak-embun.webp', type: 'screenshot', alt: copy('Tangkapan layar gameplay lahan sawah berundak dan Rumah Limasan di Undak Embun', 'Gameplay screenshot of the terraced farm and Limasan house in Undak Embun') },
+    detailCover: { src: '/images/projects/undak-embun-title.webp', type: 'screenshot', alt: copy('Layar judul Nusantara Undak Embun v2.1 dengan menu permainan baru dan muat simpanan', 'Undak Embun v2.1 Nusantara title screen with new game and load save options') },
+  },
   {
     slug: 'kost-isnina',
     title: 'Dashboard Kost Isnina',

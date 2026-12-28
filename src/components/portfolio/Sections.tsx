@@ -13,8 +13,8 @@ export function About({ language }: { language: Language }) {
   return (
     <section id="about" className="section container" aria-label={localText(language, 'Tentang saya', 'About me')}>
       <SectionHeading label={localText(language, 'TENTANG SAYA', 'ABOUT ME')} title={localText(language, 'Dari sensor ke antarmuka.', 'From sensors to interfaces.')} />
-      <div className="about-grid">
-        <article className="surface about-intro" data-spotlight data-reveal>
+      <div className="about-grid" data-stagger-group>
+        <article className="surface about-intro" data-spotlight>
           <div className="panel-icon"><CircuitBoard size={24} aria-hidden="true" /></div>
           <h3>{localText(language, 'Saya suka mengikuti data dari sumbernya.', 'I like following data to its source.')}</h3>
           <p>{localText(language,
@@ -22,15 +22,15 @@ export function About({ language }: { language: Language }) {
             'I’m an Informatics Engineering student interested in the entire path through a system, from assembling a device to designing the interface people use. I also mentor students in robotics and have led a robotics club.')}</p>
           <Tags items={['Full Stack', 'IoT', localText(language, 'Robotika', 'Robotics')]} />
         </article>
-        <figure className="surface about-photo" data-reveal>
+        <figure className="surface about-photo">
           <Image src={profile.photo} alt={localText(language, 'Potret Muhammad Rayhan Ramadhan', 'Portrait of Muhammad Rayhan Ramadhan')} fill sizes="(max-width: 650px) 92vw, (max-width: 950px) 46vw, 330px" />
           <figcaption><strong>Muhammad Rayhan</strong><span>{localText(language, 'Mahasiswa Teknik Informatika', 'Informatics Engineering student')}</span></figcaption>
         </figure>
-        <article className="surface about-school" data-spotlight data-reveal>
+        <article className="surface about-school" data-spotlight>
           <GraduationCap size={23} aria-hidden="true" />
           <div><p className="mono">{localText(language, 'PENDIDIKAN', 'EDUCATION')}</p><h3>{profile.school}</h3></div>
         </article>
-        <article className="surface about-location" data-spotlight data-reveal>
+        <article className="surface about-location" data-spotlight>
           <MapPin size={23} aria-hidden="true" />
           <div><p className="mono">{localText(language, 'BERBASIS DI', 'BASED IN')}</p><h3>{profile.location}</h3></div>
         </article>
@@ -51,20 +51,23 @@ export function Experience({ language }: { language: Language }) {
         title={localText(language, 'Mengajar, memimpin, membangun.', 'Teaching, leading, building.')}
         description={localText(language, 'Dari laboratorium robotika hingga organisasi kampus.', 'From the robotics lab to campus organizations.')}
       />
-      <ol className="timeline">
-        {experiences.map((entry) => (
-          <li key={entry.id} data-reveal>
-            <span className="timeline-dot" aria-hidden="true" />
-            <div className="timeline-date mono">{entry.period[language]}</div>
-            <article className="timeline-entry" data-spotlight>
-              <h3>{entry.role[language]}</h3>
-              <p className="timeline-institution">{entry.institution}</p>
-              <p>{entry.description[language]}</p>
-              <Tags items={entry.tags ?? []} />
-            </article>
-          </li>
-        ))}
-      </ol>
+      <div className="timeline-shell">
+        <span className="timeline-progress" aria-hidden="true" />
+        <ol className="timeline">
+          {experiences.map((entry) => (
+            <li key={entry.id} data-reveal>
+              <span className="timeline-dot" aria-hidden="true" />
+              <div className="timeline-date mono">{entry.period[language]}</div>
+              <article className="timeline-entry" data-spotlight>
+                <h3>{entry.role[language]}</h3>
+                <p className="timeline-institution">{entry.institution}</p>
+                <p>{entry.description[language]}</p>
+                <Tags items={entry.tags ?? []} />
+              </article>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }
@@ -75,11 +78,11 @@ export function Achievements({ language }: { language: Language }) {
   return (
     <section className="section section-compact container" id="achievements" aria-label={localText(language, 'Pencapaian', 'Achievements')}>
       <SectionHeading title={localText(language, 'Pencapaian & pelatihan.', 'Achievements & training.')} />
-      <ul className="achievement-grid">
+      <ul className="achievement-grid" data-stagger-group>
         {ordered.map((entry) => {
           const Icon = entry.id === 'comp-arck' ? Medal : entry.id.startsWith('comp-') ? Trophy : UsersRound;
           return (
-            <li className="surface achievement" key={entry.id} data-spotlight data-reveal>
+            <li className="surface achievement" key={entry.id} data-spotlight>
               <div><span className="panel-icon"><Icon size={21} aria-hidden="true" /></span><span className="mono">{entry.period[language]}</span></div>
               <h3>{entry.role[language]}</h3>
               <p>{entry.institution}</p>
@@ -108,9 +111,9 @@ export function Certifications({ language }: { language: Language }) {
           <LinkedinIcon />{localText(language, 'Lihat di LinkedIn', 'View on LinkedIn')}
         </ExternalLink>
       </div>
-      <ul className="certification-grid">
+      <ul className="certification-grid" data-stagger-group>
         {certifications.map(({ title, issuer, topic, issued, expires, credentialUrl }) => (
-          <li className="surface certification" key={title} data-spotlight data-reveal>
+          <li className="surface certification" key={title} data-spotlight>
             <div className="certification-meta">
               <span className="panel-icon"><BadgeCheck size={21} aria-hidden="true" /></span>
               <span className="mono">{topic[language]}</span>
@@ -125,7 +128,7 @@ export function Certifications({ language }: { language: Language }) {
             </p>
             {credentialUrl && (
               <ExternalLink href={credentialUrl}>
-                <span>{localText(language, 'Lihat kredensial', 'View credential')}<span className="sr-only"> — {title}</span></span>
+                <span>{localText(language, 'Lihat kredensial', 'View credential')}<span className="sr-only">: {title}</span></span>
               </ExternalLink>
             )}
           </li>
@@ -146,9 +149,9 @@ export function Contact({ language, canSend, email, whatsapp }: { language: Lang
             <p>{localText(language, 'Punya proyek, pertanyaan, atau ide kolaborasi? Ceritakan lewat email.', 'Have a project, question, or idea for a collaboration? Tell me about it by email.')}</p>
             <div className="contact-actions">
               <a href={'mailto:' + email} className="button button-primary" data-magnet><Mail size={18} aria-hidden="true" />{localText(language, 'Kirim email', 'Send an email')}<ArrowUpRight size={17} aria-hidden="true" /></a>
-              <a href={profile.github} className="button button-secondary" target="_blank" rel="noopener noreferrer"><GithubIcon />GitHub</a>
-              <a href={profile.linkedin} className="button button-secondary" target="_blank" rel="noopener noreferrer"><LinkedinIcon />LinkedIn</a>
-              <a href={whatsapp} className="button button-secondary" target="_blank" rel="noopener noreferrer"><WhatsAppIcon />WhatsApp</a>
+              <a href={profile.github} className="button button-secondary" target="_blank" rel="noopener noreferrer" data-magnet><GithubIcon />GitHub</a>
+              <a href={profile.linkedin} className="button button-secondary" target="_blank" rel="noopener noreferrer" data-magnet><LinkedinIcon />LinkedIn</a>
+              <a href={whatsapp} className="button button-secondary" target="_blank" rel="noopener noreferrer" data-magnet><WhatsAppIcon />WhatsApp</a>
             </div>
             <a className="contact-email" href={'mailto:' + email}>{email}</a>
           </div>
@@ -171,12 +174,12 @@ export function SiteFooter({ language }: { language: Language }) {
           <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </nav>
-        <a href="#top" className="back-to-top" aria-label={localText(language, 'Kembali ke atas', 'Back to top')} title={localText(language, 'Kembali ke atas', 'Back to top')}><ArrowUp aria-hidden="true" size={18} /></a>
+        <a href="#top" className="back-to-top" data-magnet aria-label={localText(language, 'Kembali ke atas', 'Back to top')} title={localText(language, 'Kembali ke atas', 'Back to top')}><ArrowUp aria-hidden="true" size={18} /></a>
       </div>
     </footer>
   );
 }
 
 export function MoreProjectsLink({ href, language }: { href: string; language: Language }) {
-  return <Link href={href} className="button button-secondary">{localText(language, 'Lihat galeri proyek', 'View project gallery')}<ArrowRight size={18} aria-hidden="true" /></Link>;
+  return <Link href={href} className="button button-secondary" data-magnet>{localText(language, 'Lihat galeri proyek', 'View project gallery')}<ArrowRight size={18} aria-hidden="true" /></Link>;
 }

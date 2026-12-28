@@ -6,7 +6,7 @@ import { categories, featuredProjects, projectPath, projectRepository } from '@/
 import { isLanguage, localText } from '@/data/portfolio';
 import { siteMetadata } from '@/lib/site-metadata';
 import type { Language } from '@/types';
-import { ExternalLink, Tags } from './Primitives';
+import { ExternalLink, SplitWords, Tags } from './Primitives';
 import { ProjectPreviewDialog } from './ProjectPreviewDialog';
 import { Showcase } from './Showcase';
 
@@ -23,7 +23,7 @@ export async function projectArchiveMetadata({ params }: LocaleParams) {
   if (!isLanguage(lang)) notFound();
   return siteMetadata(lang, { id: projectPath('id'), en: projectPath('en') },
     localText(lang, 'Proyek | Rayhan', 'Projects | Rayhan'),
-    localText(lang, 'Studi kasus aplikasi web, seluler, IoT, dan robotika.', 'Case studies in web apps, mobile apps, IoT, and robotics.'));
+    localText(lang, 'Studi kasus aplikasi web, game, animasi video, seluler, IoT, dan robotika.', 'Case studies in web apps, games, animation studio tools, mobile apps, IoT, and robotics.'));
 }
 
 export async function ProjectArchivePage({ params }: LocaleParams) {
@@ -33,8 +33,8 @@ export async function ProjectArchivePage({ params }: LocaleParams) {
     <div className="container subpage">
       <div className="subpage-intro">
         <Link className="text-link back-link" href={'/' + lang + '#projects'}><ArrowLeft size={17} aria-hidden="true" /> {localText(lang, 'Beranda', 'Home')}</Link>
-        <h1>{localText(lang, 'Galeri proyek.', 'Project gallery.')}</h1>
-        <p>{localText(lang, 'Studi kasus aplikasi web, seluler, IoT, dan robotika dengan repositori GitHub.', 'Case studies in web apps, mobile apps, IoT, and robotics with GitHub repositories.')}</p>
+        <h1><SplitWords text={localText(lang, 'Galeri proyek.', 'Project gallery.')} /></h1>
+        <p>{localText(lang, 'Studi kasus aplikasi web, game, animasi video, seluler, IoT, dan robotika dengan repositori GitHub.', 'Case studies in web apps, games, animation studio tools, mobile apps, IoT, and robotics with GitHub repositories.')}</p>
       </div>
       <Showcase language={lang} archive />
     </div>
@@ -65,7 +65,7 @@ export async function projectDetailMetadata({ params }: DetailParams) {
 }
 
 function DetailBlock({ title, paragraphs }: { title: string; paragraphs: string[] }) {
-  return <section className="detail-block" data-reveal><h2>{title}</h2>{paragraphs.map((text) => <p key={text}>{text}</p>)}</section>;
+  return <section className="detail-block" data-spotlight><h2>{title}</h2>{paragraphs.map((text) => <p key={text}>{text}</p>)}</section>;
 }
 
 function BackToProjects({ language }: { language: Language }) {
@@ -83,8 +83,16 @@ export async function ProjectDetailPage({ params }: DetailParams) {
     <article className="container subpage detail">
       <BackToProjects language={lang} />
       <header className="subpage-intro">
-        <p className="eyebrow">{categories[featured.category][lang]}</p>
-        <h1>{featured.title}</h1>
+        <div className="detail-eyebrow-row">
+          <p className="eyebrow">{categories[featured.category][lang]}</p>
+          {featured.inDevelopment && (
+            <span className="status-pill mono">
+              <i aria-hidden="true" />
+              {localText(lang, 'Tahap Pengembangan', 'In Development')}
+            </span>
+          )}
+        </div>
+        <h1><SplitWords text={featured.title} /></h1>
         <p>{featured.summary[lang]}</p>
         <Tags items={featured.stack} />
         <div className="detail-actions">
@@ -97,28 +105,28 @@ export async function ProjectDetailPage({ params }: DetailParams) {
         </div>
       </header>
       <ProjectPreviewDialog project={{ ...featured, cover: featured.detailCover ?? featured.cover }} language={lang} />
-      <div className="detail-content">
+      <div className="detail-content" data-stagger-group>
         <DetailBlock title={localText(lang, 'Latar belakang', 'Background')} paragraphs={[featured.problem[lang]]} />
         <DetailBlock title={localText(lang, 'Solusi', 'Solution')} paragraphs={[featured.solution[lang]]} />
-        <section className="detail-block" data-reveal>
+        <section className="detail-block" data-spotlight>
           <h2>{localText(lang, 'Fitur utama', 'Main features')}</h2>
           <ul className="detail-features">
             {featured.features.map((feature) => <li key={feature.en}><Check size={17} aria-hidden="true" />{feature[lang]}</li>)}
           </ul>
         </section>
-        <section className="detail-block" data-reveal>
+        <section className="detail-block" data-spotlight>
           <h2>{localText(lang, 'Arsitektur sistem', 'System architecture')}</h2>
           <ol className="architecture-flow">
             {featured.architecture.map((layer, index) => <li key={layer}>{layer}{index < featured.architecture.length - 1 && <ArrowRight size={18} aria-hidden="true" />}</li>)}
           </ol>
         </section>
         <DetailBlock title={localText(lang, 'Tantangan teknis', 'Engineering challenge')} paragraphs={[featured.challenge[lang]]} />
-        <section className="detail-block" data-reveal>
+        <section className="detail-block" data-spotlight>
           <h2>{localText(lang, 'Status proyek', 'Project status')}</h2>
           <p>{featured.status[lang]}</p>
           <ExternalLink href={repo + '/tree/' + featured.revision}>{localText(lang, 'Revisi yang ditinjau', 'Reviewed revision')} <code>{featured.revision.slice(0, 7)}</code></ExternalLink>
         </section>
-        <Link className="next-project surface" href={projectPath(lang, next.slug)}>
+        <Link className="next-project surface" data-spotlight href={projectPath(lang, next.slug)}>
           <span><small className="mono">{localText(lang, 'PROYEK BERIKUTNYA', 'NEXT PROJECT')}</small><strong>{next.title}</strong></span>
           <ArrowUpRight size={28} aria-hidden="true" />
         </Link>

@@ -22,7 +22,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     image: siteUrl() + profile.photo,
     sameAs: [profile.github, profile.linkedin],
     affiliation: { '@type': 'CollegeOrUniversity', name: profile.school },
-    knowsAbout: ['Web Development', 'Internet of Things', 'Robotics'],
+    knowsAbout: ['Web Development', 'Game Development', 'Motion Video Automation', 'Internet of Things', 'Robotics'],
   };
 
   return (
@@ -33,7 +33,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <section className="section projects-section" id="projects" aria-label={localText(lang, 'Proyek pilihan', 'Selected projects')}>
         <div className="container">
           <div className="section-heading-row">
-            <SectionHeading label={localText(lang, 'PROYEK PILIHAN', 'SELECTED WORK')} title={localText(lang, 'Dari ide ke sistem.', 'From ideas to systems.')} description={localText(lang, 'Studi kasus aplikasi web, seluler, IoT, dan robotika.', 'Case studies in web apps, mobile apps, IoT, and robotics.')} />
+            <SectionHeading label={localText(lang, 'PROYEK PILIHAN', 'SELECTED WORK')} title={localText(lang, 'Dari ide ke sistem.', 'From ideas to systems.')} description={localText(lang, 'Studi kasus aplikasi web, game, animasi video, seluler, IoT, dan robotika.', 'Case studies in web apps, games, animation studio tools, mobile apps, IoT, and robotics.')} />
             <MoreProjectsLink href={projectPath(lang)} language={lang} />
           </div>
           <Showcase language={lang} />

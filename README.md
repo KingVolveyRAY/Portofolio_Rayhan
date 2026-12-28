@@ -77,6 +77,9 @@ Isi studi kasus merujuk pada kode dan dokumentasi proyek pada revisi berikut. To
 
 | Proyek | Revisi yang diperiksa |
 | --- | --- |
+| Juragan Nusantara 2.0 | [`b19bafe`](https://github.com/KingVolveyRAY/JuraganNusantara_2.0/tree/b19bafe4ee7ca0bcd3f92531766f131b85c6a331) |
+| Video Maker Studio | [`b1e6ae3`](https://github.com/KingVolveyRAY/Video-Maker/tree/b1e6ae3e3bcf47a7268b62798f35d25bec35b30f) |
+| Undak Embun (Tahap Pengembangan) | [`a62cf16`](https://github.com/KingVolveyRAY/undak-embun-game/tree/a62cf16a011f65002cf79e10a6810f598fc6cc05) |
 | Dashboard Kost Isnina | [`8682b60`](https://github.com/KingVolveyRAY/Dashboard-Kost-Isnina/tree/8682b60ca80db290b2b463b006458cdfb2392c91) |
 | SakuKu | [`a047f65`](https://github.com/KingVolveyRAY/Sakuku/tree/a047f65d874f486ecedf12e6f446bbc1e5bb2cc7) |
 | RoboLab | [`c322582`](https://github.com/KingVolveyRAY/Robotic-inventory-club/tree/c3225829bdd9de76afd4209191cc759723f7053e) |

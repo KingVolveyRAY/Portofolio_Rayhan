@@ -2,20 +2,32 @@
 
 import Link from 'next/link';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { categories, featuredProjects, projectPath, type FeaturedProject, type ProjectCategory } from '@/data/featured-projects';
 import { localText } from '@/data/portfolio';
 import type { Language } from '@/types';
 import { ProjectVisual } from './ProjectVisual';
 import { Tags } from './Primitives';
 
-function ProjectCard({ project, language }: { project: FeaturedProject; language: Language }) {
+function ProjectCard({ project, language, index }: { project: FeaturedProject; language: Language; index: number }) {
   return (
-    <article className="project-card" data-spotlight>
+    <article
+      className="project-card card-enter"
+      data-spotlight
+      style={{ '--card-index': index } as CSSProperties}
+    >
       <Link className="project-card-link" href={projectPath(language, project.slug)}>
         <ProjectVisual project={project} language={language} />
         <div className="project-card-content">
-          <p className="mono category-label">{categories[project.category][language]}</p>
+          <div className="project-card-meta">
+            <p className="mono category-label">{categories[project.category][language]}</p>
+            {project.inDevelopment && (
+              <span className="status-pill mono">
+                <i aria-hidden="true" />
+                {localText(language, 'Tahap Pengembangan', 'In Development')}
+              </span>
+            )}
+          </div>
           <div className="project-card-title">
             <h3>{project.title}</h3>
             <span className="project-arrow"><ArrowUpRight size={20} aria-hidden="true" /></span>
@@ -31,9 +43,14 @@ function ProjectCard({ project, language }: { project: FeaturedProject; language
 export function Showcase({ language, archive = false }: { language: Language; archive?: boolean }) {
   const [category, setCategory] = useState<ProjectCategory | 'all'>('all');
   const [edges, setEdges] = useState({ start: true, end: false });
+  const [railProgress, setRailProgress] = useState(0);
   const rail = useRef<HTMLDivElement>(null);
   const available = category === 'all' ? featuredProjects : featuredProjects.filter((project) => project.category === category);
   const choices = Object.keys(categories) as ProjectCategory[];
+
+  useEffect(() => {
+    window.dispatchEvent(new Event('portfolio:layout-change'));
+  }, [category]);
 
   useEffect(() => {
     const element = rail.current;
@@ -41,9 +58,12 @@ export function Showcase({ language, archive = false }: { language: Language; ar
 
     function update() {
       if (!element) return;
+      const maxScroll = Math.max(0, element.scrollWidth - element.clientWidth);
       const start = element.scrollLeft <= 2;
-      const end = element.scrollLeft + element.clientWidth >= element.scrollWidth - 2;
-      setEdges((previous) => start === previous.start && end === previous.end ? previous : { start, end });
+      const end = maxScroll <= 2 || element.scrollLeft >= maxScroll - 2;
+      const ratio = maxScroll > 2 ? Math.min(1, Math.max(0, element.scrollLeft / maxScroll)) : 1;
+      setRailProgress(ratio);
+      setEdges((previous) => (start === previous.start && end === previous.end ? previous : { start, end }));
     }
     const sizing = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
     sizing?.observe(element);
@@ -80,6 +100,7 @@ export function Showcase({ language, archive = false }: { language: Language; ar
         </div>
         {!archive && (
           <div className="rail-controls">
+            <span className="mono rail-count">{available.length} {localText(language, 'proyek', 'projects')}</span>
             <button type="button" className="icon-button" disabled={edges.start} onClick={() => advance(-1)} aria-label={localText(language, 'Proyek sebelumnya', 'Previous projects')}><ChevronLeft aria-hidden="true" size={20} /></button>
             <button type="button" className="icon-button" disabled={edges.end} onClick={() => advance(1)} aria-label={localText(language, 'Proyek berikutnya', 'Next projects')}><ChevronRight aria-hidden="true" size={20} /></button>
           </div>
@@ -87,8 +108,15 @@ export function Showcase({ language, archive = false }: { language: Language; ar
       </div>
       <p className="sr-only" aria-live="polite">{available.length} {localText(language, 'proyek ditampilkan', 'projects shown')}</p>
       <div ref={rail} className={archive ? 'project-grid' : 'project-rail'}>
-        {available.map((project) => <ProjectCard key={project.slug} project={project} language={language} />)}
+        {available.map((project, index) => (
+          <ProjectCard key={category + '-' + project.slug} project={project} language={language} index={index} />
+        ))}
       </div>
+      {!archive && available.length > 2 && (
+        <div className="rail-progress" aria-hidden="true">
+          <span style={{ transform: `scaleX(${Math.max(0.14, railProgress)})` }} />
+        </div>
+      )}
     </div>
   );
 }

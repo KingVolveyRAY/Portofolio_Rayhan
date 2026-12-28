@@ -12,14 +12,53 @@ import type { Language } from '@/types';
 const eventName: Record<string, [string, string]> = {
   PushEvent: ['Push commit', 'Pushed commits'],
   CreateEvent: ['Membuat referensi', 'Created a ref'],
+  PublicEvent: ['Mempublikasikan repo', 'Made repository public'],
   PullRequestEvent: ['Pull request', 'Pull request'],
   IssuesEvent: ['Aktivitas issue', 'Issue activity'],
   ReleaseEvent: ['Rilis', 'Release'],
 };
 
+function AnimatedCounter({ value, active }: { value: number; active: boolean }) {
+  const [display, setDisplay] = useState(value);
+  const previousRef = useRef(0);
+
+  useEffect(() => {
+    const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !active) {
+      previousRef.current = value;
+      return;
+    }
+
+    const from = previousRef.current;
+    const to = value;
+    if (from === to) return;
+
+    let frame = 0;
+    const duration = 900;
+    const start = performance.now();
+
+    function step(now: number) {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(Math.round(from + (to - from) * eased));
+      if (progress < 1) {
+        frame = requestAnimationFrame(step);
+      } else {
+        previousRef.current = to;
+      }
+    }
+
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [value, active]);
+
+  return <strong>{active ? display : value}</strong>;
+}
+
 export function GitHubPanel({ language }: { language: Language }) {
   const panel = useRef<HTMLDivElement>(null);
   const [activity, setActivity] = useState<GitHubActivity>(githubAudit);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
     const element = panel.current;
@@ -34,15 +73,20 @@ export function GitHubPanel({ language }: { language: Language }) {
       }
     }
     if (!('IntersectionObserver' in window)) {
+      const raf = requestAnimationFrame(() => setInView(true));
       void load();
-      return () => controller.abort();
+      return () => {
+        cancelAnimationFrame(raf);
+        controller.abort();
+      };
     }
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
+        setInView(true);
         observer.disconnect();
         void load();
       }
-    }, { rootMargin: '220px' });
+    }, { threshold: 0.15 });
     observer.observe(element);
     return () => {
       observer.disconnect();
@@ -57,6 +101,7 @@ export function GitHubPanel({ language }: { language: Language }) {
     if (repository.language && !repository.fork) counts.set(repository.language, (counts.get(repository.language) ?? 0) + 1);
   }
   const languages = [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const topLangCount = languages[0]?.[1] ?? 1;
   const publicRepos = new Set(activity.repositories.map((entry) => entry.name.toLowerCase()));
   const featured = featuredProjects.filter((project) => publicRepos.has(project.repo.toLowerCase()));
   const sourceLabel = activity.source === 'live'
@@ -71,16 +116,26 @@ export function GitHubPanel({ language }: { language: Language }) {
         <div className="github-identity"><span className="panel-icon"><GithubIcon /></span><div><h3>@{profile.handle}</h3><p className="mono">{sourceLabel}</p></div></div>
         <a className="text-link" href={profile.github} target="_blank" rel="noopener noreferrer">{localText(language, 'Buka GitHub', 'Open GitHub')}<ArrowUpRight aria-hidden="true" size={16} /></a>
       </div>
-      <div className="github-stats">
-        <div><GitBranch size={18} aria-hidden="true" /><strong>{activity.publicRepos}</strong><span>{localText(language, 'Repositori publik', 'Public repositories')}</span></div>
-        <div><UsersRound size={18} aria-hidden="true" /><strong>{activity.followers}</strong><span>{localText(language, 'Pengikut', 'Followers')}</span></div>
-        <div><Star size={18} aria-hidden="true" /><strong>{stars}</strong><span>{localText(language, 'Bintang pada repo yang dimuat', 'Stars on loaded repositories')}</span></div>
+      <div className="github-stats" data-stagger-group>
+        <div data-spotlight><GitBranch size={18} aria-hidden="true" /><AnimatedCounter value={activity.publicRepos} active={inView} /><span>{localText(language, 'Repositori publik', 'Public repositories')}</span></div>
+        <div data-spotlight><UsersRound size={18} aria-hidden="true" /><AnimatedCounter value={activity.followers} active={inView} /><span>{localText(language, 'Pengikut', 'Followers')}</span></div>
+        <div data-spotlight><Star size={18} aria-hidden="true" /><AnimatedCounter value={stars} active={inView} /><span>{localText(language, 'Bintang pada repo yang dimuat', 'Stars on loaded repositories')}</span></div>
       </div>
       <div className="github-content">
         <div>
           <h4><CodeXml size={17} aria-hidden="true" />{localText(language, 'Bahasa utama', 'Primary languages')}</h4>
           <ul className="github-languages">
-            {languages.map(([name, value]) => <li key={name}><span>{name}</span><span className="mono">{value} repo</span></li>)}
+            {languages.map(([name, value]) => (
+              <li key={name}>
+                <div className="github-lang-row">
+                  <span>{name}</span>
+                  <span className="mono">{value} repo</span>
+                </div>
+                <span className="github-lang-track" aria-hidden="true">
+                  <i style={{ transform: `scaleX(${inView ? value / topLangCount : 0})` }} />
+                </span>
+              </li>
+            ))}
           </ul>
           {!languages.length && <p>{localText(language, 'Belum ada data bahasa.', 'No language data is available.')}</p>}
         </div>
